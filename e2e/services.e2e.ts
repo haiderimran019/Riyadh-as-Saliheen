@@ -2,7 +2,7 @@ import { expect,test } from '@playwright/test'
 import { readFileSync,readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {readInUrdu} from './language'
-const appOrigin=process.env.PLAYWRIGHT_BASE_URL?.replace(/\/$/,'')||'http://127.0.0.1:5174'
+const appOrigin=(process.env.PLAYWRIGHT_BASE_URL||'http://127.0.0.1:5188').replace(/\/$/,'')
 const screenshotDir=process.env.RIYAD_SCREENSHOT_DIR||'screenshots/services'
 for(const width of [320,390,768,1440])for(const route of ['prayers','quran','quran/1','account','reminders','privacy'])test(`${route} works without overflow at ${width}`,async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.setViewportSize({width,height:900});await page.goto(route);await page.waitForLoadState('networkidle')
