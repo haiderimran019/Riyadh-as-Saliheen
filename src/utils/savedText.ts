@@ -3,7 +3,6 @@ import { loadCollection, loadHadithRecord, loadTranslation } from '../data/loade
 import { quranSurah } from '../services/reading'
 import { hadithReadingUrl, quranReadingUrl } from '../services/readingPlace'
 import type { DatasetMetadata, HadithRecord, Translation } from '../types/hadith'
-import { defaultEdition } from '../../shared/quran-editions.mjs'
 
 type Translate = (text: string) => string
 export type SavedItem = ({ kind: 'hadith' } & Bookmark) | ({ kind: 'quran' } & QuranBookmark)
@@ -35,21 +34,22 @@ async function savedHadith(item: Bookmark, language: string, t: Translate) {
   return `${hadithText(record, record.chapterNumber ?? record.id, language, t, translation, metadata)}${gap}`
 }
 
-async function savedAyah(item: QuranBookmark, language: string, t: Translate) {
-  const dataset = await quranSurah(item.surah, defaultEdition(language))
+async function savedAyah(item: QuranBookmark, edition: string, t: Translate) {
+  const dataset = await quranSurah(item.surah, edition || undefined)
   const ayah = dataset.result.find(({ aya }) => Number(aya) === item.ayah)
   if (!ayah) throw new Error('This ayah is not in the loaded surah.')
-  const { edition, publisher } = dataset.metadata
-  const reading = language === 'ar' ? '' : `\n\n${ayah.translation}${ayah.footnotes ? `\n\n${t('Translation notes')}\n${ayah.footnotes}` : ''}\n\n${t('Translation source:')} ${edition.title} · ${edition.version}`
+  const { edition: published, publisher } = dataset.metadata
+  const reading = !edition ? '' : `\n\n${ayah.translation}${ayah.footnotes ? `\n\n${t('Translation notes')}\n${ayah.footnotes}` : ''}\n\n${t('Translation source:')} ${published.title} · ${published.version}`
   return `${ayah.arabic_text}${reading}\n\nQuran ${item.surah}:${item.ayah} · ${publisher}`
 }
 
-export async function savedPassagesText(items: SavedItem[], language: string, t: Translate, siteUrl: string) {
+// The Quran edition is the one chosen on the Quran page; empty means its translation is off.
+export async function savedPassagesText(items: SavedItem[], language: string, quranEdition: string, t: Translate, siteUrl: string) {
   const site = siteUrl.replace(/\/+$/, '')
   const blocks = await Promise.all(items.map(async (item) => {
     const link = `${site}${item.kind === 'hadith' ? hadithReadingUrl({ ...item, updatedAt: item.createdAt }) : quranReadingUrl(item.surah, item.ayah)}`
     // Never drop a saved passage silently: keep its place and say what is missing.
-    const text = await (item.kind === 'hadith' ? savedHadith(item, language, t) : savedAyah(item, language, t))
+    const text = await (item.kind === 'hadith' ? savedHadith(item, language, t) : savedAyah(item, quranEdition, t))
       .catch(() => `${item.kind === 'hadith' ? `Riyad as-Salihin · ${item.hadithId}` : `Quran ${item.surah}:${item.ayah}`}\n\n${t('This passage could not be loaded. Open the link to read it.')}`)
     return `${text}\n${link}`
   }))

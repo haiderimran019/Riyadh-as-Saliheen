@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { db, type Bookmark, type BookmarkFolder, type QuranBookmark } from '../data/db'
 import { useI18n } from '../i18n'
 import { loadHadithRecord } from '../data/loader'
+import { useQuranSettings } from '../services/QuranSettings'
 import { quranSurah } from '../services/reading'
 import { hadithReadingUrl, quranReadingUrl } from '../services/readingPlace'
 import { savedPassagesText, type SavedItem } from '../utils/savedText'
@@ -13,6 +14,7 @@ import type { HadithRecord } from '../types/hadith'
 
 export function SavedPage() {
   const { language, t } = useI18n()
+  const { preferences } = useQuranSettings()
   const [bookmarks, setBookmarks] = useState<Bookmark[]>([])
   const [folders, setFolders] = useState<BookmarkFolder[]>([])
   const [folderName, setFolderName] = useState('')
@@ -117,7 +119,7 @@ export function SavedPage() {
   const downloadText = async () => {
     setDownloading(true); setFolderMessage('')
     try {
-      const text = await savedPassagesText(visible.map(({ item }) => item), language, t, new URL(import.meta.env.BASE_URL, window.location.origin).href)
+      const text = await savedPassagesText(visible.map(({ item }) => item), language, preferences.showTranslation ? preferences.edition : '', t, new URL(import.meta.env.BASE_URL, window.location.origin).href)
       const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }))
       const link = document.createElement('a')
       link.href = url
@@ -150,7 +152,7 @@ export function SavedPage() {
           <button className="folder-delete" aria-label={`${t('Remove folder')} ${folder.name}`} title={t('Remove folder; keep saved items')} onClick={() => void removeFolder(folder)}><Trash2 size={15} /></button>
         </span>)}
       </div>
-      {visible.length > 0 && <button className="text-action saved-download" type="button" disabled={downloading} onClick={() => void downloadText()}><Download size={17} /> {t(downloading ? 'Preparing the file…' : 'Download this list as text')}</button>}
+      {visible.length > 0 && <button className="text-action" type="button" disabled={downloading} onClick={() => void downloadText()}><Download size={17} /> {t(downloading ? 'Preparing the file…' : 'Download this list as text')}</button>}
       <div className="saved-list">
         {loading && <p role="status">{t('Opening your saved passages…')}</p>}
         {!loading && visible.length === 0 && <div className="empty-state saved-empty"><BookmarkIcon size={34} strokeWidth={1.25} /><h2>{t('Your saved collection')}</h2><p>{t('Save an ayah or hadith while reading. Your bookmarks will appear here.')}</p><Link className="text-action" to="/library">{t('The collection')}<ArrowRight size={17} /></Link></div>}
