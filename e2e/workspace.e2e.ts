@@ -43,7 +43,7 @@ test('catalogue pagination, short reads and list layout work',async ({page}) => 
 test('final desktop and phone previews',async ({page}) => {
   for (const width of [1440,390]) {
     await page.setViewportSize({width,height:width === 1440 ? 1080 : 844})
-    await page.goto('./'); await expect(page.locator('.reading-path')).toHaveCount(6); await page.waitForLoadState('networkidle'); await page.evaluate(() => document.fonts.ready)
+    await page.goto('./'); await expect(page.locator('.overview-reading-paths a')).toHaveCount(2); await page.waitForLoadState('networkidle'); await page.evaluate(() => document.fonts.ready)
     await page.screenshot({path:resolve(screenshotDir,`riyad-home-${width}.png`),fullPage:true})
     if (width === 1440) await page.screenshot({path:resolve(screenshotDir,'riyad-preview.png'),fullPage:false})
     await page.goto('collection/riyad-as-salihin/chapter/1'); await expect(page.locator('.translation-block')).toBeVisible(); await page.evaluate(() => document.fonts.ready)

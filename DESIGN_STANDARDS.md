@@ -13,7 +13,7 @@ These standards apply across every screen and shared component in this reader. F
 
 ## Visual and responsive system
 
-- Use the shared color, type, spacing, radius, elevation, and focus tokens in `src/styles.css` and `src/edition.css`; avoid one-off page-specific visual systems.
+- Use the shared color, type, spacing, radius, elevation, and focus tokens in `src/styles.css`; avoid one-off page-specific visual systems.
 - Use layered surfaces and restrained shadows to communicate hierarchy. Keep decorative detail subtle and away from reading text.
 - Let layout adapt to available width: single-column reading on narrow viewports, restrained line lengths, and expanded multi-column layouts only when there is room.
 - Preserve safe-area padding, prevent horizontal overflow, and provide at least 44px touch targets with visible keyboard focus.

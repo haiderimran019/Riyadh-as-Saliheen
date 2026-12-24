@@ -7,7 +7,7 @@ Release 0.3.0 adds the combined daily home, four interface languages, six Quran 
 From this repository:
 
 ```sh
-npm ci --legacy-peer-deps
+npm ci
 npm run dev:reader
 ```
 

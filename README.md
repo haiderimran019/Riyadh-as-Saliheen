@@ -1,63 +1,52 @@
 # Riyad as-Salihin
 
-A free, ad-free reading space for Riyad as-Salihin, the Quran with English translation, and location-based prayer times. The approved botanical reading design is preserved. Optional verified accounts support consented saved locations and daily/prayer push reminders.
+A calm, ad-free web app for reading the hadith collection Riyad as-Salihin and the Quran, with prayer times for where you are.
 
-The application now has a Node/SQLite backend and React server rendering. Google sign-in is required for the reading app. Name/email support the account; location sharing, notifications and usage analytics each require separate consent. Bookmarks, folders, progress and display settings remain in browser IndexedDB. Fonts and imported reading text are served by the app; there are no advertising trackers.
+**Live app:** [riyad-as-salihin.vercel.app](https://riyad-as-salihin.vercel.app/) (reading there needs a Google sign-in; the [about](https://riyad-as-salihin.vercel.app/about) and [sources](https://riyad-as-salihin.vercel.app/sources) pages are open)
 
-Arabic/English Riyad text comes from IslamHouse / IslamEnc. Available Urdu is partial HadeethEnc matching narrations. Quran text, translation and notes come from QuranEnc with edition attribution. See [DATA_SOURCES.md](DATA_SOURCES.md) and NOTICE. Source wording is preserved.
+![Reading room showing chapter 2, with a hadith in Arabic beside its English translation](docs/screenshot.png)
 
-## Links and collection
+## What you can do
 
-- [GitHub repository](https://github.com/haiderimran019/Riyadh-as-Saliheen)
-- [Public application](https://riyad-as-salihin.vercel.app/) — the full Vercel app with Google access, private Neon accounts, Quran, hadith, on-device prayer calculations, browser bookmarks and durable reminders. The old GitHub Pages address forwards here.
+- Read 364 chapters and 1,892 hadith in Arabic. 1,873 have a paired English translation.
+- Read all 114 surahs of the Quran, with six translations in English, Urdu and Bengali.
+- Search by word, hadith number or chapter title.
+- Save passages in folders, return to your last place, and download saved passages as a text file with their sources.
+- See prayer times worked out on your own device, and choose daily or prayer reminders.
+- Use the app in English, Urdu, Bengali or Arabic.
 
-The Riyad import contains 364 chapters, 1,892 Arabic narrations and 1,873 paired English translations. Available Urdu covers 238 matching entries and is not a complete Urdu edition. The full Quran reader contains 114 surahs and 6,236 ayahs. Search, chapter discovery, saved folders, reading progress, English, Urdu, Bengali and Arabic interfaces are available. Quran More contains six published translations, Uthmani and authentic IndoPak scripts, and a flowing Mushaf layout. The new home combines current prayer, both reading return links and full daily passages.
+## How it works
 
-The stack uses React, TypeScript, Vite, React Router and Lucide, with MiniSearch, Dexie/IndexedDB, Zod, Better Auth, Express, native SQLite, Adhan and Web Push. Vitest, Node integration tests, Playwright and GitHub Actions support validation.
+Import scripts fetch the published text and save it as JSON, with its source and version. React pages are first rendered on a Node server, then run in the browser. MiniSearch handles search. Bookmarks stay in your browser. Accounts and reminders use SQLite locally and Postgres on the live site.
 
-## Local development
+The app never edits source wording. Each text shows its publisher. See [data sources](DATA_SOURCES.md).
 
-Use Node 22.13 or newer:
+## Run it
 
-```sh
-npm ci --legacy-peer-deps
-# For a fresh checkout, configure the ignored server/.env.local from server/.env.example.
-npm run dev:reader
-```
-
-Open http://127.0.0.1:5173. The launcher starts the API on loopback port 8787 and selects real data mode at the root path. Existing imported data is preserved. If it is missing, import it first:
+You need Node 22.13 or newer. The texts are not stored in this repository, so download them first:
 
 ```sh
+npm ci
 npm run data:import:riyad -- --languages=ar,en
 npm run data:import:quran-day
 npm run data:import:urdu
 npm run data:import:quran
+npm run data:import:quran-editions
+RIYAD_REQUIRE_GOOGLE=0 npm run dev:reader
 ```
 
-Imports remain ignored under `data-local/generated`. Default Vite-only placeholder mode remains available with `npm run dev`; it does not pretend to contain real religious text. The complete app requires the backend launcher above.
+Open http://127.0.0.1:5173. The last line turns off Google sign-in for local use only.
 
-## Accounts and owner data
+Check your changes with `npm run lint`, `npm test` and `npm run test:e2e`. More commands are in the [development guide](docs/DEVELOPMENT.md).
 
-See [the account, owner, notification and deployment guide](docs/ACCOUNTS-AND-REMINDERS.md). Register and verify your configured owner email, then run `npm run owner:grant` and open `/admin`. The dashboard has private CSV/JSON exports. No user is made an owner automatically.
+## Limits
 
-Without SMTP configured, development mail is stored in a private local outbox. For verification, choose **Already registered but not verified?**, enter your email and resend, then run `npm run mail:verify -- your-email@example.com` yourself. It opens your own private verification link without printing its token. `npm run mail:latest -- your-email@example.com` displays the latest private verification/reset link when needed. Real SMTP is required for production. Google sign-in uses the privately configured OAuth client and exact callbacks. Secrets, account data and consented locations are never bundled into public output.
+- Urdu covers only 238 hadith, matched from another published collection. Bengali has no hadith translation yet.
+- This edition supplies no hadith grades, so the app shows none.
+- It needs an internet connection.
+- Prayer times are calculated and may differ from your local mosque.
+- It is for reading and learning, not for religious rulings.
 
-## Build, validate and serve
+## Licence
 
-```sh
-npm run typecheck
-npm run lint
-npm test
-npm run test:backend
-npm run build:server
-npm run test:ssr
-PLAYWRIGHT_BASE_URL=http://127.0.0.1:5173 npx playwright test --workers=2
-```
-
-`npm run build:server` builds client assets and the React server renderer. Local `npm start` uses a persistent SQLite process. The public Vercel deployment uses `npm run build:cloud`, private Neon Postgres, Gmail SMTP, and Vercel Workflow for durable reminder sleeps. Its database and credentials are separate from the local preview. See [the deployment guide](docs/VERCEL-DEPLOYMENT.md). Delivery and vibration depend on device/browser support and notification permission.
-
-Public pages ship reading HTML, route metadata, canonical links and structured data. Public reading URLs are listed in `/sitemap.xml`; personal pages are noindex. Localhost blocks indexing. The application does not provide offline reading.
-
-The full public app is hosted at [riyad-as-salihin.vercel.app](https://riyad-as-salihin.vercel.app). The GitHub Pages workflow forwards the old public address and reading deep links there, so visitors get the working backend. `npm run build:pages` remains available to build a separate static reading edition; the production Pages workflow is a forwarding page. Public reading access requires the Google-connected backend.
-
-The [0.3.0 release guide](docs/RELEASE-0.3.0.md) explains the owner dashboard, precise GPS choices, analytics retention and verification.
+The code is under the [MIT License](LICENSE). The hadith and Quran texts are not: they stay under their publishers' terms, listed in [NOTICE](NOTICE).

@@ -3,6 +3,7 @@ import { ArrowUpRight, Bookmark, Check, Copy, Info, Share2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { db, type BookmarkFolder } from '../data/db'
 import type { DatasetMetadata, HadithRecord, Translation } from '../types/hadith'
+import { hadithText } from '../utils/savedText'
 import { shareHadithImage } from '../utils/shareImage'
 import { SHOW_FEEDBACK } from '../config'
 import { useI18n } from '../i18n'
@@ -65,10 +66,7 @@ export function HadithCard({ hadith, translation, translationMetadata, showDiacr
 
   const copyReading = async () => {
     try {
-      const copiedArabic = isMatchedUrdu && translation?.raw ? translation.raw.hadeeth_ar : hadith.arabic
-      const qualification = isMatchedUrdu ? `\n\n${t('This Urdu text translates HadeethEnc’s matching narration; additional wording in the Riyad edition may differ.')}` : ''
-      const translationCredit = translation && translationMetadata ? `\n\n${t('Translation source:')} ${translationMetadata.sourceName}${translationMetadata.version ? ` · ${translationMetadata.version}` : ''}` : ''
-      await navigator.clipboard.writeText(`${copiedArabic}${translation ? `\n\n${translation.text}` : ''}${qualification}${translationCredit}\n\nRiyad as-Salihin · Chapter ${hadith.chapter}, hadith ${displayNumber} · source reference ${hadith.number} · ${hadith.sourceName ?? 'IslamHouse.com / IslamEnc.com'}`)
+      await navigator.clipboard.writeText(hadithText(hadith, displayNumber, language, t, translation, translationMetadata))
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2200)
     } catch { setCopied(false) }

@@ -629,5 +629,12 @@
   "Observed duration": "পর্যবেক্ষিত সময়",
   "This chapter could not be found. Choose another chapter from the collection.": "অধ্যায় পাওয়া যায়নি। সংকলন থেকে অন্য অধ্যায় বাছুন।",
   "This chapter could not be loaded. Check your connection and try again.": "অধ্যায় লোড হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।",
-  "Turn off analytics and delete usage history": "বিশ্লেষণ বন্ধ করে ব্যবহারের ইতিহাস মুছুন"
+  "Turn off analytics and delete usage history": "বিশ্লেষণ বন্ধ করে ব্যবহারের ইতিহাস মুছুন",
+  "No translation is available for this passage in this language.": "এই ভাষায় এই অংশের অনুবাদ নেই।",
+  "The translation could not be loaded.": "অনুবাদটি লোড করা যায়নি।",
+  "This passage could not be loaded. Open the link to read it.": "এই অংশটি লোড করা যায়নি। পড়তে লিংকটি খুলুন।",
+  "Saved passages downloaded with their sources.": "উৎসসহ সংরক্ষিত পাঠ ডাউনলোড হয়েছে।",
+  "Could not make the file. Please try again.": "ফাইল তৈরি করা যায়নি। আবার চেষ্টা করুন।",
+  "Preparing the file…": "ফাইল প্রস্তুত হচ্ছে…",
+  "Download this list as text": "এই তালিকা টেক্সট হিসেবে ডাউনলোড করুন"
 }

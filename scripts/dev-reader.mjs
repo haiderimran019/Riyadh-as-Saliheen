@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
-if(existsSync('server/.env.local'))process.loadEnvFile('server/.env.local')
+if(process.env.RIYAD_SKIP_ENV_FILE!=='1'&&existsSync('server/.env.local'))process.loadEnvFile('server/.env.local')
 const port=process.env.UI_PORT||'5173',apiPort=process.env.API_PORT||'8787'
 const env={...process.env,APP_ORIGIN:process.env.APP_ORIGIN||`http://127.0.0.1:${port}`,API_PORT:apiPort,VITE_DATA_MODE:'real',VITE_BASE_PATH:'/'}
 const children=[]

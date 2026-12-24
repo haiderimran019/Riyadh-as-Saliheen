@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { ArabicChapterDataset, CollectionIndex, TranslationChapterDataset } from '../src/types/hadith'
 import { normalizeArabic } from '../src/search/normalize'
+import { readInUrdu } from './language'
 
 test.use({ viewport: { width: 390, height: 844 } })
 
@@ -23,7 +24,7 @@ function loadRiyadFixture() {
   terms.sort((a, b) => searchableText.filter((text) => text.includes(a)).length - searchableText.filter((text) => text.includes(b)).length)
   const searchTerm = terms[0]
   if (!searchTerm) throw new Error('No Urdu search term was found in the imported narration.')
-  return { collection, urdu, english, translated, translation, sourceArabic: translation.raw.hadeeth_ar, missing, searchTerm }
+  return { first: arabic.records[0], collection, urdu, english, translated, translation, sourceArabic: translation.raw.hadeeth_ar, missing, searchTerm }
 }
 
 let fixture: ReturnType<typeof loadRiyadFixture>
@@ -33,26 +34,25 @@ test('reader language, bookmark, folder, and return link work on mobile', async 
   await page.goto('collection/riyad-as-salihin/chapter/1')
   await expect(page.locator('.hadith-card').first()).toBeVisible()
   await expect(page.getByText('Grade filter')).toHaveCount(0)
-  await expect(page.locator('.context-pane')).toHaveCount(0)
   await expect(page.getByText('Grade not available')).toHaveCount(0)
   await expect(page.locator('.translation-block').first()).toBeVisible()
   await page.goto('settings')
-  await page.getByRole('banner').getByRole('button', { name: 'اردو (Urdu)', exact: true }).click()
+  await readInUrdu(page)
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
   await page.goto('collection/riyad-as-salihin/chapter/1')
   await expect(page.locator('.reader-chapter-count')).toContainText('دستیاب اردو تراجم')
-  await expect(page.locator('.reader-page > .read-pane > .notice')).toHaveCount(0)
   await expect(page.locator('[id="1-1"] .translation-block')).toHaveCount(0)
   await expect(page.locator('[id="1-1"] > .notice')).toHaveText('اس روایت کا اردو ترجمہ دستیاب نہیں؛ اصل عربی متن اوپر درج ہے۔')
   await page.getByRole('button', { name: 'حدیث محفوظ کریں 1', exact: true }).click()
   await page.getByRole('button', { name: 'مینو کھولیں' }).click()
-  await page.locator('.workspace-navigation').getByRole('link', { name: /محفوظ احادیث/ }).click()
+  await page.locator('.workspace-navigation a[href$="/saved"]').click()
   await expect(page.locator('.saved-reference')).toContainText('حدیث 1')
+  await expect(page.locator('.saved-excerpt')).toHaveText(fixture.first.arabic)
   await page.getByRole('textbox', { name: 'نئے فولڈر کا نام' }).fill('Study')
   await page.getByRole('button', { name: 'فولڈر بنائیں' }).click()
   await expect(page.getByRole('button', { name: 'Study', exact: true })).toBeVisible()
   await page.locator('.saved-reference').click()
-  await expect(page).toHaveURL(/chapter\/1#1-1$/)
+  await expect(page).toHaveURL(/chapter\/1\?hadith=1-1#1-1$/)
   await expect(page.locator('[id="1-1"]')).toBeVisible()
 })
 
@@ -86,27 +86,25 @@ test('daily hadith and ayah have translations appropriate to the selected app la
   const offset = (targetIndex - currentWindow % ids.length + ids.length) % ids.length
   await page.clock.install({ time: new Date((currentWindow + offset) * rotationMs + 1000) })
   await page.goto('./')
-  await expect(page.locator('.daily-hadith')).toBeVisible()
-  await expect(page.locator('.daily-hadith .daily-translation[lang="en"]')).toHaveText(fixture.english.translations[fixture.translated.id].text)
-  await expect(page.locator('.daily-ayah .daily-translation[lang="en"]')).toBeVisible()
-  await page.goto('settings')
-  await page.getByRole('banner').getByRole('button', { name: 'اردو (Urdu)', exact: true }).click()
-  await page.getByRole('button', { name: 'مینو کھولیں' }).click()
-  await page.getByRole('link', { name: 'ریاض الصالحین — صفحۂ اول' }).click()
+  // The server renders with real time; the open page re-checks the daily choice each minute.
+  await expect.poll(async () => { await page.clock.runFor(61_000); return page.locator('.overview-hadith .overview-meaning[lang="en"]').textContent() }).toBe(fixture.english.translations[fixture.translated.id].text)
+  await expect(page.locator('.overview-quran .overview-meaning[lang="en"]')).toBeVisible()
+  await readInUrdu(page)
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
-  await expect(page.locator('.daily-ayah .daily-translation[lang="ur"]')).toBeVisible()
-  await expect(page.locator('.daily-hadith .daily-translation[lang="ur"]')).toHaveText(fixture.translation.text)
-  await expect(page.locator('.daily-hadith .daily-translation[lang="ur"]')).toHaveAttribute('dir', 'rtl')
-  await expect(page.locator('.daily-hadith .daily-translation[lang="en"]')).toHaveCount(0)
-  await expect(page.locator('.daily-hadith')).toContainText('اردو · مماثل روایت')
-  await expect(page.locator('.daily-hadith .daily-source-line')).toContainText(`${fixture.urdu.metadata.sourceName} · ${fixture.urdu.metadata.version}`)
+  await expect(page.locator('.overview-quran .overview-meaning[lang="ur"]')).toBeVisible()
+  const hadith = page.locator('.overview-hadith')
+  await expect(hadith.locator('.overview-meaning[lang="ur"]')).toHaveText(fixture.translation.text)
+  await expect(hadith.locator('.overview-meaning[lang="ur"]')).toHaveAttribute('dir', 'rtl')
+  await expect(hadith.locator('.overview-meaning[lang="en"]')).toHaveCount(0)
+  await expect(hadith).toContainText('اردو · مماثل روایت')
+  await expect(hadith.locator('footer')).toContainText(fixture.urdu.metadata.sourceName)
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('lang', 'ur')
 })
 
 test('partial Urdu keeps published matching text, attribution, and Arabic-only gaps honest', async ({ page, context }) => {
   await page.goto('settings')
-  await page.getByRole('banner').getByRole('button', { name: 'اردو (Urdu)', exact: true }).click()
+  await readInUrdu(page)
   await expect(page.locator('html')).toHaveAttribute('lang', 'ur')
   const record = fixture.translated
   await page.goto(`collection/riyad-as-salihin/chapter/${record.chapter}#${record.id}`)
@@ -141,12 +139,12 @@ test('partial Urdu keeps published matching text, attribution, and Arabic-only g
   await expect(missing.locator(':scope > .arabic-text')).toHaveText(fixture.missing.arabic)
   await expect(missing.locator('.translation-block')).toHaveCount(0)
   await expect(missing.locator(':scope > .notice')).toHaveText('اس روایت کا اردو ترجمہ دستیاب نہیں؛ اصل عربی متن اوپر درج ہے۔')
-  await expect(page.locator('.reader-page > .read-pane > .notice')).toHaveCount(0)
 })
 
 test('available Urdu translation search opens its matching record with RTL text', async ({ page }) => {
   await page.goto('settings')
-  await page.getByRole('banner').getByRole('button', { name: 'اردو (Urdu)', exact: true }).click()
+  await readInUrdu(page)
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ur')
   await page.goto('search')
   await page.getByRole('searchbox', { name: 'حدیث تلاش کریں' }).fill(fixture.searchTerm)
   const record = fixture.translated
@@ -169,4 +167,22 @@ test('chapter finder narrows the original collection without leaving the site', 
   await page.locator('.chapter-row').click()
   await expect(page).toHaveURL(/chapter\/2$/)
   await expect(page.locator('.hadith-card').first()).toBeVisible()
+})
+
+test('saved passages download as text with source wording, credits and links', async ({ page }) => {
+  await page.goto('collection/riyad-as-salihin/chapter/1')
+  await page.getByRole('button', { name: 'Save hadith 1', exact: true }).click()
+  await expect(page.locator('.passage-status')).toContainText('Saved')
+  await page.goto('quran/1')
+  await page.getByRole('button', { name: 'Save ayah 1:2', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Remove saved ayah 1:2', exact: true })).toBeVisible()
+  await page.goto('saved')
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download this list as text' }).click()])
+  expect(download.suggestedFilename()).toBe('riyad-saved-passages.txt')
+  const text = readFileSync(await download.path(), 'utf8')
+  expect(text).toContain(fixture.first.arabic)
+  expect(text).toContain(fixture.english.translations[fixture.first.id].text)
+  expect(text).toContain('/collection/riyad-as-salihin/chapter/1?hadith=')
+  expect(text).toContain('Quran 1:2 · QuranEnc.com')
+  await expect(page.locator('.folder-message')).toHaveText('Saved passages downloaded with their sources.')
 })

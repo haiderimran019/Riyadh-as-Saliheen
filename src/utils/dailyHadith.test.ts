@@ -1,40 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import type { HadithRecord } from '../types/hadith'
-import { dateKey, selectDailyAyah, selectDailyHadith } from './dailyHadith'
-
-const record = (id: string): HadithRecord => ({
-  id,
-  collection: 'Collection',
-  book: 'Book',
-  chapter: '1',
-  number: id,
-  arabic: '',
-  grades: [],
-  references: [],
-})
+import { selectDailyAyah, selectDailyIndex } from './dailyHadith'
 
 describe('daily hadith selection', () => {
-  it('uses a stable local calendar date key', () => {
-    expect(dateKey(new Date(2026, 9, 4, 23, 59))).toBe('2026-10-04')
-  })
-
-  it('returns the same record for the same date and pool', () => {
-    const records = [record('1'), record('2'), record('3')]
-    const date = new Date(2026, 9, 4)
-    expect(selectDailyHadith(records, date)?.id).toBe(selectDailyHadith(records, date)?.id)
-  })
-
-  it('rotates to the next selection on each six-hour UTC boundary', () => {
-    const records = [record('1'), record('2'), record('3')]
+  it('moves to the next selection on each six-hour UTC boundary', () => {
     const before = new Date('2026-10-05T05:59:59.999Z')
     const after = new Date('2026-10-05T06:00:00.000Z')
-    expect(selectDailyHadith(records, before)?.id).not.toBe(selectDailyHadith(records, after)?.id)
-    expect(selectDailyHadith(records, new Date('2026-10-05T11:59:59.999Z'))?.id).toBe(selectDailyHadith(records, after)?.id)
+    expect(selectDailyIndex(3, before)).not.toBe(selectDailyIndex(3, after))
+    expect(selectDailyIndex(3, new Date('2026-10-05T11:59:59.999Z'))).toBe(selectDailyIndex(3, after))
   })
 
-  it('works without translations and handles an empty pool', () => {
-    expect(selectDailyHadith([record('1')], new Date())?.id).toBe('1')
-    expect(selectDailyHadith([], new Date())).toBeUndefined()
+  it('stays inside the pool and reports an empty one', () => {
+    expect(selectDailyIndex(1, new Date())).toBe(0)
+    expect(selectDailyIndex(0, new Date())).toBe(-1)
   })
 
   it('selects a stable, locally bundled daily ayah by date', () => {

@@ -87,8 +87,6 @@ export type ArabicChapterDataset = {
   records: HadithRecord[]
 }
 
-export type ArabicRecordDataset = { metadata: DatasetMetadata; record: HadithRecord }
-
 export type TranslationChapterDataset = {
   metadata: DatasetMetadata
   translations: Record<string, Translation>
@@ -97,18 +95,6 @@ export type TranslationChapterDataset = {
 export type CollectionsManifest = {
   metadata: DatasetMetadata
   collections: Array<Pick<CollectionIndex, 'id' | 'title' | 'description'> & { index: string }>
-}
-
-export type SourceCredit = {
-  collection: string
-  kind: 'arabic' | 'translation'
-  language?: string
-  metadata: DatasetMetadata
-}
-
-export type SourcesManifest = {
-  metadata: DatasetMetadata
-  sources: SourceCredit[]
 }
 
 export type DailyQuranDataset = {
