@@ -1,10 +1,10 @@
 import { getDataRoot } from '../config'
 import type {
   ArabicChapterDataset,
-  ArabicRecordDataset,
   CollectionIndex,
   CollectionsManifest,
   DailyQuranDataset,
+  HadithRecord,
   TranslationChapterDataset,
 } from '../types/hadith'
 import type { SearchableHadith } from '../search'
@@ -39,8 +39,13 @@ export const loadCollection = (collectionId: string) =>
 export const loadChapter = (collectionId: string, file: string) =>
   loadJson<ArabicChapterDataset>(`${collectionId}/${file}`)
 
-export const loadHadithRecord = (collectionId: string, id: string) =>
-  loadJson<ArabicRecordDataset>(`${collectionId}/records/${encodeURIComponent(id)}.json`)
+// The Riyad import has no per-hadith files, so a saved hadith is read from its chapter.
+export async function loadHadithRecord({ collectionId, chapterId, hadithId }: { collectionId: string; chapterId: string; hadithId: string }): Promise<HadithRecord> {
+  const chapter = (await loadCollection(collectionId)).chapters.find(({ id }) => id === chapterId)
+  const record = chapter && (await loadChapter(collectionId, chapter.file)).records.find(({ id }) => id === hadithId)
+  if (!record) throw new Error('This hadith is not in the loaded chapter.')
+  return record
+}
 
 export const loadTranslation = (language: string, collectionId: string, file: string) =>
   loadJson<TranslationChapterDataset>(`translations/${language}/${collectionId}/${file}`)

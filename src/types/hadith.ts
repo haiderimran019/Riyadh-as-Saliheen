@@ -87,8 +87,6 @@ export type ArabicChapterDataset = {
   records: HadithRecord[]
 }
 
-export type ArabicRecordDataset = { metadata: DatasetMetadata; record: HadithRecord }
-
 export type TranslationChapterDataset = {
   metadata: DatasetMetadata
   translations: Record<string, Translation>

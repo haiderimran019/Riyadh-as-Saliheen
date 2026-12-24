@@ -10,7 +10,7 @@ const hadith: SavedItem = { kind: 'hadith', hadithId: '7-2', collectionId: 'riya
 const ayah: SavedItem = { kind: 'quran', id: '1:2', surah: 1, ayah: 2, createdAt: 2 }
 
 beforeEach(() => {
-  load.record.mockResolvedValue({ record: { id: '7-2', chapter: '2', chapterNumber: '3', number: '7', arabic: ' نَصٌّ  أصلي ', sourceName: 'Source', grades: [], references: [] } })
+  load.record.mockResolvedValue({ id: '7-2', chapter: '2', chapterNumber: '3', number: '7', arabic: ' نَصٌّ  أصلي ', sourceName: 'Source', grades: [], references: [] })
   load.collection.mockResolvedValue({ languages: ['en', 'ur'], chapters: [{ id: '2', file: 'chapters/chapter-2.json' }] })
   load.translation.mockResolvedValue({ metadata: { sourceName: 'Publisher', version: '1' }, translations: { '7-2': { text: 'Source  wording.' } } })
   load.surah.mockResolvedValue({ metadata: { publisher: 'QuranEnc.com', edition: { title: 'Edition', version: '1.1' } }, result: [{ aya: '2', arabic_text: 'آية', translation: 'Meaning[1]', footnotes: '[1] Note' }] })

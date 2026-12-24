@@ -18,7 +18,7 @@ export function hadithText(hadith: HadithRecord, displayNumber: string, language
 }
 
 async function savedHadith(item: Bookmark, language: string, t: Translate) {
-  const { record } = await loadHadithRecord(item.collectionId, item.hadithId)
+  const record = await loadHadithRecord(item)
   let translation: Translation | undefined, metadata: DatasetMetadata | undefined, gap = ''
   if (language !== 'ar') {
     try {

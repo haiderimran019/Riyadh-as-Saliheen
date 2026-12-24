@@ -43,8 +43,8 @@ export function SavedPage() {
   useEffect(() => {
     let active = true
     void Promise.all(bookmarks.map(async (item) => {
-      const dataset = await loadHadithRecord(item.collectionId, item.hadithId).catch(() => null)
-      return dataset?.record ? [item.hadithId, dataset.record] as const : null
+      const record = await loadHadithRecord(item).catch(() => null)
+      return record ? [item.hadithId, record] as const : null
     })).then((items) => { if (active) setPassages(Object.fromEntries(items.filter((item) => item !== null))) })
     return () => { active = false }
   }, [bookmarks])
