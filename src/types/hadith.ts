@@ -99,18 +99,6 @@ export type CollectionsManifest = {
   collections: Array<Pick<CollectionIndex, 'id' | 'title' | 'description'> & { index: string }>
 }
 
-export type SourceCredit = {
-  collection: string
-  kind: 'arabic' | 'translation'
-  language?: string
-  metadata: DatasetMetadata
-}
-
-export type SourcesManifest = {
-  metadata: DatasetMetadata
-  sources: SourceCredit[]
-}
-
 export type DailyQuranDataset = {
   publisher: string
   sourceUrl: string

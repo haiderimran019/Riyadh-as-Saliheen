@@ -4,9 +4,9 @@
 
 - `src/core` contains app-wide events and behavior that is not owned by a screen.
 - `src/data` contains the repository contract, source adapters, cache, and local storage.
-- `src/features/registry.tsx` is the single route and navigation registry. Screen modules are loaded lazily from `src/pages`.
-- `src/ui` contains shared navigation and layout UI; screen-specific UI stays beside its screen until it is shared.
-- `src/styles.css` contains design tokens, themes, and responsive component styles.
+- `src/features/registry.tsx` is the single route registry. The sidebar and phone navigation live in `src/App.tsx`. Screen modules are loaded lazily from `src/pages`.
+- `src/components` contains shared controls and layout UI; screen-specific UI stays beside its screen until it is shared.
+- `src/styles.css` contains design tokens, themes, and responsive component styles. `src/features.css` and `src/expansion.css` add styles for the later screens.
 
 Features should depend on core, data, and shared UI, but not import another feature directly. `npm run lint` checks cross-feature imports.
 
@@ -17,8 +17,8 @@ Pages call `HadithRepository`; the current `HadeethEncJsonAdapter` reads the bui
 ## Adding a feature
 
 1. Add a focused screen module and tests.
-2. Register its route and, if it belongs in primary navigation, add its navigation entry in `src/features/registry.tsx`.
-3. Keep reusable controls in `src/ui`; keep source and persistence logic in `src/data`.
+2. Register its route in `src/features/registry.tsx` and, if it belongs in primary navigation, add an entry in `src/App.tsx`.
+3. Keep reusable controls in `src/components`; keep source and persistence logic in `src/data`.
 4. Run `npm run verify` and ensure feature code does not import another feature.
 
 

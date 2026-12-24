@@ -1,5 +1,4 @@
 import { lazy } from 'react'
-import { BookOpen, Bookmark, House, Search, type LucideIcon } from 'lucide-react'
 
 export const routeFeatures = [
   { path: '/', page: lazy(() => import('../pages/HomePage').then((module) => ({ default: module.HomePage }))) },
@@ -20,12 +19,3 @@ export const routeFeatures = [
   { path: '/privacy', page: lazy(() => import('../pages/PrivacyPage').then((module) => ({ default: module.PrivacyPage }))) },
   { path: '/terms', page: lazy(() => import('../pages/TermsPage').then((module) => ({ default: module.TermsPage }))) },
 ] as const
-
-type NavigationFeature = { path: string; label: string; ariaLabel: string; icon: LucideIcon; end?: boolean }
-
-export const navigationFeatures: NavigationFeature[] = [
-  { path: '/', label: 'Home', ariaLabel: 'Home', icon: House, end: true },
-  { path: '/library', label: 'Library', ariaLabel: 'Library', icon: BookOpen },
-  { path: '/search', label: 'Search', ariaLabel: 'Search', icon: Search },
-  { path: '/saved', label: 'Saved', ariaLabel: 'Saved', icon: Bookmark },
-]

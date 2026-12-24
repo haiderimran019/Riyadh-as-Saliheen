@@ -5,7 +5,6 @@ import type {
   CollectionIndex,
   CollectionsManifest,
   DailyQuranDataset,
-  SourcesManifest,
   TranslationChapterDataset,
 } from '../types/hadith'
 import type { SearchableHadith } from '../search'
@@ -32,7 +31,6 @@ async function loadJson<T>(path: string): Promise<T> {
 }
 
 export const loadCollections = () => loadJson<CollectionsManifest>('collections.json')
-export const loadSources = () => loadJson<SourcesManifest>('sources.json')
 export const loadDailyQuran = () => loadJson<DailyQuranDataset>('quran-of-day.json')
 
 export const loadCollection = (collectionId: string) =>

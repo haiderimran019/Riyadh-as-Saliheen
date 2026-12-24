@@ -66,75 +66,16 @@ html[lang='ur'] input,html[lang='ur'] button,html[lang='ur'] select { line-heigh
 .global-search input::placeholder { color:var(--muted); opacity:1; }
 kbd { white-space:nowrap; font-size:10px; font-family:inherit; padding:4px; border:1px solid var(--border); border-radius:4px; }
 .workspace-topbar-actions { display:flex; gap:16px; align-items:center; }
-.settings-language-control { display:inline-flex; align-items:center; gap:1px; }
-.settings-language-control button { font-family:'Manrope Variable',sans-serif; font-size:10px; padding:0 8px; color:var(--muted); border-radius:5px; }
-.settings-language-control button[lang='ur'] { font-family:'Noto Nastaliq Urdu',serif; font-size:11px; }
-.settings-language-control button[aria-pressed='true'] { color:var(--text); background:var(--surface-soft); }
 .menu-toggle,.menu-close,.nav-scrim { display:none; }
 #main-content:focus { outline:none; }
-.today-page,.catalogue-page { max-width:1400px; padding:42px 46px 0; margin:0 auto; }
-.today-heading,.catalogue-heading { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:29px; }
-.today-heading h1,.catalogue-heading h1 { font-family:var(--serif); font-size:39px; font-weight:450; letter-spacing:-.025em; line-height:1.15; }
-.today-heading p,.catalogue-heading p { color:var(--muted); font-size:11px; margin-top:9px; }
-.today-heading time { font-size:10px; color:var(--muted); white-space:nowrap; }
-.reading-invitation { display:grid; grid-template-columns:1.04fr 1fr; background:#edeadc; min-height:370px; overflow:hidden; border-radius:12px; }
-.invitation-copy { display:flex; flex-direction:column; align-items:flex-start; padding:39px 35px 28px; color:#39432f; }
-.invitation-author { font-size:10px; color:#647054; margin-bottom:21px; }
-.invitation-copy h2 { font-family:var(--serif); font-weight:420; letter-spacing:-.035em; line-height:1.04; font-size:clamp(35px,3.6vw,56px); }
-.invitation-copy h2 em { font-weight:380; color:#66734e; }
-.invitation-copy > p { max-width:330px; font-size:11px; line-height:1.85; color:#626b55; margin-top:17px; }
+.catalogue-page { max-width:1400px; padding:42px 46px 0; margin:0 auto; }
+.catalogue-heading { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:29px; }
+.catalogue-heading h1 { font-family:var(--serif); font-size:39px; font-weight:450; letter-spacing:-.025em; line-height:1.15; }
+.catalogue-heading p { color:var(--muted); font-size:11px; margin-top:9px; }
 .primary-action { min-height:44px; display:inline-flex; gap:22px; align-items:center; justify-content:center; padding:0 19px; background:#37462f; color:#fffced; border-radius:6px; font-size:11px; font-weight:600; }
 .primary-action:hover { background:#536348; }
-.invitation-copy .primary-action { margin-top:25px; }
-.edition-line { display:flex; flex-wrap:wrap; gap:7px; font-size:8px; color:#667057; margin-top:auto; padding-top:24px; }
-.invitation-art { position:relative; min-height:370px; background:#d9dfc2; overflow:hidden; }
-.invitation-art img { width:100%; height:100%; position:absolute; inset:0; object-fit:cover; object-position:58% 50%; }
-.art-caption { position:absolute; inset-inline-end:22px; bottom:17px; color:#fdf9e9; font-size:27px; text-shadow:0 2px 9px #243726; }
-.daily-desk { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:36px; margin-top:37px; }
-.section-line { display:flex; justify-content:space-between; align-items:center; gap:16px; }
-.section-line h2 { font-family:var(--serif); font-weight:450; font-size:25px; line-height:1.2; letter-spacing:-.02em; }
-.section-line > span { display:flex; align-items:center; gap:6px; font-size:8px; white-space:nowrap; color:var(--muted); }
-.section-line p { font-size:11px; color:var(--muted); margin-top:7px; }
-.live-dot { width:5px; height:5px; display:inline-block; border-radius:50%; background:#849768; }
-.daily-paper { min-width:0; }
-.daily-arabic { font-family:'Amiri',serif; font-size:25px; line-height:2.05; text-align:start; margin:28px 0 18px; }
-.daily-translation { font-family:var(--serif); font-size:18px; font-weight:380; line-height:1.65; color:var(--text); }
-.daily-translation[lang='ur'] { font-family:'Noto Nastaliq Urdu',serif; font-size:15px; line-height:2.7; }
-.matching-note,.daily-missing-translation { color:var(--muted); font-size:10px; line-height:1.8; display:block; margin-top:14px; }
-.daily-paper-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; border-top:1px solid var(--border); padding-top:20px; margin-top:24px; }
-.daily-paper-foot > div { display:flex; flex-direction:column; gap:4px; font-size:10px; }
-.daily-source-line { font-size:8px; color:var(--muted); }
-.circle-link { display:flex; width:38px; height:38px; border:1px solid var(--border); border-radius:50%; align-items:center; justify-content:center; transition:background .2s; }
-.circle-link:hover { background:var(--surface-soft); }
-.reading-margin { padding-inline-start:30px; border-inline-start:1px solid var(--border); min-width:0; }
-.return-reading { display:grid; grid-template-columns:24px 1fr; gap:10px 13px; }
-.return-reading > svg { color:var(--accent); margin-top:2px; }
-.return-reading h2 { font-family:var(--serif); font-weight:450; font-size:24px; line-height:1.15; }
-.return-reading p,.return-reading .text-action,.return-reading small { grid-column:2; }
-.return-reading p { font-size:10px; color:var(--muted); }
-.return-reading small { font-size:9px; color:var(--muted); }
 .text-action { display:inline-flex; align-items:center; gap:9px; font-size:10px; font-weight:650; color:var(--accent-strong); min-height:38px; }
 .text-action:hover { text-decoration:underline; }
-.daily-ayah { border-top:1px solid var(--border); margin-top:25px; padding-top:25px; }
-.daily-ayah .section-line h2 { font-size:21px; }
-.daily-ayah .daily-arabic { font-size:22px; margin-top:15px; margin-bottom:13px; }
-.daily-ayah .daily-translation { font-size:15px; }
-.daily-ayah .daily-translation[lang='ur'] { font-size:14px; }
-.daily-ayah footer { display:flex; flex-direction:column; gap:7px; margin-top:15px; font-size:10px; }
-.daily-ayah footer small { font-size:8px; color:var(--muted); overflow-wrap:anywhere; }
-.daily-footnotes { margin-top:12px; font-size:11px; color:var(--muted); }
-.daily-footnotes summary { cursor:pointer; padding:5px 0; }
-.paths-section { margin-top:47px; padding-top:31px; border-top:1px solid var(--border); }
-.reading-paths { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:30px; margin-top:21px; }
-.reading-path { display:flex; gap:13px; align-items:center; min-height:91px; border-bottom:1px solid var(--border); transition:color .2s; }
-.reading-path > svg:first-child { color:var(--accent); }
-.reading-path > svg:last-child { margin-inline-start:auto; color:var(--muted); }
-.reading-path:hover { color:var(--accent); }
-.reading-path span { display:flex; flex-direction:column; gap:6px; }
-.reading-path strong { font-size:11px; font-weight:550; }
-.reading-path small { color:var(--muted); font-size:9px; }
-.home-colophon { display:flex; align-items:center; gap:10px; font-family:var(--serif); font-size:15px; color:var(--muted); padding:35px 0; }
-.home-colophon a { margin-inline-start:auto; font-family:'Manrope Variable',sans-serif; font-size:9px; display:flex; gap:7px; align-items:center; }
 .catalogue-heading { margin-bottom:30px; }
 .catalogue-arabic { font-size:39px; color:var(--accent); }
 .collection-context { display:flex; align-items:center; gap:17px; background:var(--surface-soft); padding:23px 26px; border-radius:8px; }
@@ -251,8 +192,7 @@ progress::-moz-progress-bar { background:var(--accent); }
 .content-page.narrow { max-width:920px; }
 .page-heading { margin-bottom:35px; }
 .page-heading h1 { font-family:var(--serif); font-size:43px; font-weight:440; letter-spacing:-.025em; line-height:1.15; }
-.page-heading > p:not(.eyebrow) { font-size:12px; color:var(--muted); margin-top:13px; max-width:65ch; }
-.eyebrow { display:none; }
+.page-heading > p { font-size:12px; color:var(--muted); margin-top:13px; max-width:65ch; }
 .search-box { display:flex; align-items:center; gap:14px; padding:10px 20px; background:var(--surface); border:1px solid var(--border); border-radius:8px; color:var(--muted); }
 .search-box input { border:0; background:none; color:var(--text); font-size:16px; width:100%; min-width:0; }
 .search-results { margin-top:23px; }
@@ -275,7 +215,6 @@ progress::-moz-progress-bar { background:var(--accent); }
 .setting-copy { display:flex; flex:1; flex-direction:column; gap:7px; }
 .setting-copy strong { font-size:12px; font-weight:550; }
 .setting-copy small { font-size:10px; color:var(--muted); line-height:1.7; }
-.setting-language-row .settings-language-control { flex-shrink:0; }
 .folder-form { display:flex; gap:10px; }
 .folder-form input { border:1px solid var(--border); border-radius:6px; background:var(--surface); color:var(--text); padding:0 14px; min-width:0; flex:1; font-size:13px; }
 .folder-form > button { display:flex; align-items:center; gap:9px; border-radius:6px; background:var(--accent); color:var(--bg); padding:0 16px; font-size:11px; }
@@ -309,7 +248,7 @@ progress::-moz-progress-bar { background:var(--accent); }
 .footer-caution summary { cursor:pointer; }
 .footer-caution > p { font-size:10px; line-height:1.9; margin-top:13px; max-width:95ch; }
 .footer-meta { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:8px; margin-top:18px; }
-.reading-sheet-backdrop,.modal-backdrop { position:fixed; inset:0; background:#1d291e66; z-index:80; width:100%; height:100%; cursor:default; }
+.reading-sheet-backdrop { position:fixed; inset:0; background:#1d291e66; z-index:80; width:100%; height:100%; cursor:default; }
 .reading-sheet { position:fixed; z-index:90; inset-block:0; inset-inline-end:0; width:min(420px,100%); background:var(--surface); padding:30px; box-shadow:-10px 0 50px #0002; overflow:auto; }
 .reading-sheet > header { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom:23px; }
 .reading-sheet h2 { font-family:var(--serif); font-size:30px; font-weight:450; }
@@ -338,12 +277,6 @@ progress::-moz-progress-bar { background:var(--accent); }
 .reading-preview .preview-label { font-size:9px; color:var(--muted); }
 .reading-preview p:not([lang='ar']) { font-family:var(--serif); line-height:1.8; }
 .reset-button { display:flex; align-items:center; gap:10px; font-size:11px; color:var(--muted); }
-.prose { max-width:72ch; }
-.prose h2,.source-section h2,.source-card h2 { font-family:var(--serif); font-weight:450; font-size:29px; margin:35px 0 15px; }
-.prose p,.prose li,.source-section p,.source-card p { font-size:13px; line-height:1.95; margin:14px 0; }
-.prose a,.source-section a,.source-card a { text-decoration:underline; overflow-wrap:anywhere; }
-.source-card,.source-record { padding:24px 0; border-bottom:1px solid var(--border); }
-.source-card h3,.source-record h3 { font-family:var(--serif); font-size:23px; font-weight:450; }
 dl { font-size:12px; line-height:1.9; }
 dt { font-weight:600; margin-top:14px; }
 dd { margin:4px 0; color:var(--muted); overflow-wrap:anywhere; }
@@ -357,27 +290,22 @@ dd { margin:4px 0; color:var(--muted); overflow-wrap:anywhere; }
 .feedback-form p,.feedback-form small { font-size:10px; line-height:1.9; color:var(--muted); }
 .feedback-form button[type='submit'] { background:var(--accent); color:var(--bg); border-radius:6px; }
 @keyframes page-arrive { from { clip-path:inset(0 0 3% 0); opacity:.8; } to { clip-path:inset(0); opacity:1; } }
-.reading-invitation { animation:page-arrive .7s cubic-bezier(.16,1,.3,1); }
-@media (min-width:1650px) { :root { --rail:246px; } .workspace-topbar { padding-inline:60px; } .today-page,.catalogue-page { padding-top:50px; } .reading-invitation { min-height:420px; } .invitation-copy { padding:42px; } .invitation-art { min-height:420px; } }
-@media (max-width:1200px) { :root { --rail:200px; } .workspace-sidebar { padding-inline:15px; } .workspace-topbar { padding-inline:30px; gap:15px; } .today-page,.catalogue-page,.content-page { padding-inline:30px; } .reading-room { padding-inline:30px; } .site-footer { padding-inline:30px; } .desktop-crumb { display:none; } .invitation-copy { padding:30px 25px 24px; } .invitation-copy h2 { font-size:43px; } .invitation-copy > p { font-size:10px; } .reading-invitation,.invitation-art { min-height:360px; } .daily-desk { gap:25px; } .reading-margin { padding-inline-start:23px; } .chapter-catalogue { grid-template-columns:repeat(2,minmax(0,1fr)); } .hadith-card { gap:0 28px; padding-inline:25px; } }
+@media (min-width:1650px) { :root { --rail:246px; } .workspace-topbar { padding-inline:60px; } .catalogue-page { padding-top:50px; } }
+@media (max-width:1200px) { :root { --rail:200px; } .workspace-sidebar { padding-inline:15px; } .workspace-topbar { padding-inline:30px; gap:15px; } .catalogue-page,.content-page { padding-inline:30px; } .reading-room { padding-inline:30px; } .site-footer { padding-inline:30px; } .desktop-crumb { display:none; } .chapter-catalogue { grid-template-columns:repeat(2,minmax(0,1fr)); } .hadith-card { gap:0 28px; padding-inline:25px; } }
 @media (max-width:1000px) and (min-width:701px) { :root { --rail:76px; } .workspace-sidebar { padding:30px 12px; align-items:center; } .wordmark { margin:0; } .wordmark > span,.sidebar-intro,.sidebar-note,.sidebar-privacy,.sidebar-utility,.workspace-navigation a > span,.nav-chevron { display:none; } .workspace-navigation { margin-top:55px; width:100%; } .workspace-navigation a { justify-content:center; padding:0; width:48px; } .workspace-navigation a > svg { width:20px; height:20px; } .sidebar-bottom { width:100%; } .sidebar-utility { display:flex; font-size:0; justify-content:center; padding:0; } .sidebar-utility > svg:last-child:not(:first-child) { display:none; } }
-@media (max-width:900px) { .today-heading time { display:none; } .workspace-topbar { gap:12px; padding-inline:28px; } .global-search { max-width:240px; } .workspace-topbar-actions { gap:8px; } .today-page,.catalogue-page,.content-page { padding:30px 28px 0; } .today-heading h1,.catalogue-heading h1 { font-size:35px; } .reading-invitation,.invitation-art { min-height:350px; } .invitation-copy h2 { font-size:39px; } .invitation-copy { padding:28px 22px; } .invitation-copy .primary-action { font-size:10px; padding-inline:14px; gap:12px; } .invitation-author { font-size:9px; } .edition-line { font-size:7px; } .reading-paths { grid-template-columns:1fr 1fr; } .reading-path strong { font-size:10px; } .daily-desk { grid-template-columns:1.3fr 1fr; gap:22px; } .reading-margin { padding-inline-start:20px; } .section-line h2 { font-size:23px; } .section-line > span { display:none; } .return-reading h2 { font-size:22px; } .return-reading { column-gap:10px; } .daily-arabic { font-size:24px; } .daily-translation { font-size:17px; } .room-heading h1 { font-size:30px; } .room-heading > div > p { font-size:21px; } .room-heading { gap:18px; } .hadith-card { display:block; } .hadith-card .arabic-text { margin-bottom:30px; } .hadith-card .translation-block { border-top:1px solid var(--border); padding-top:25px; } .layout-translation .hadith-card .translation-block { border-top:0; padding-top:0; } .site-footer { margin-top:25px; } .is-list .chapter-row-copy { grid-template-columns:1fr 1fr; gap:10px; } .is-list .chapter-row-copy small { grid-column:1 / -1; } }
-@media (max-width:700px) { :root { --rail:0px; } .workspace-sidebar { width:244px; transform:translateX(-100%); transition:transform .25s cubic-bezier(.16,1,.3,1); padding:30px 23px; } html[dir='rtl'] .workspace-sidebar { transform:translateX(100%); } .workspace-sidebar.is-open { transform:translateX(0); } .workspace-body { margin-inline-start:0; } .menu-toggle,.menu-close { display:inline-flex; } .menu-close { position:absolute; top:27px; inset-inline-end:12px; width:30px; color:#d2dbc4; } .menu-close:hover { background:#44513c; } .nav-scrim { display:block; position:fixed; inset:0; width:100%; height:100%; background:#202b2480; z-index:45; } .workspace-topbar { height:70px; padding:0 18px; gap:8px; } .workspace-breadcrumb { gap:8px; font-size:11px; } .workspace-topbar-actions { margin-inline-start:auto; gap:4px; } .display-button { width:34px; padding-inline-start:8px; } .global-search { display:none; } .settings-language-control button { padding-inline:7px; } .today-page,.catalogue-page,.content-page { padding:29px 22px 0; } .today-heading,.catalogue-heading { margin-bottom:24px; gap:14px; } .today-heading h1,.catalogue-heading h1,.page-heading h1 { font-size:34px; line-height:1.13; } .today-heading p,.catalogue-heading p { font-size:10px; line-height:1.8; max-width:260px; } .reading-invitation { display:flex; flex-direction:column-reverse; border-radius:10px; } .invitation-art { min-height:0; height:210px; } .invitation-art img { object-position:50% 56%; } .art-caption { font-size:28px; bottom:12px; inset-inline-end:18px; } .invitation-copy { padding:25px 27px 23px; } .invitation-author { font-size:9px; margin-bottom:17px; } .invitation-copy h2 { font-size:40px; } .invitation-copy > p { font-size:11px; max-width:unset; margin-top:14px; } .invitation-copy .primary-action { margin-top:21px; font-size:11px; gap:26px; min-height:46px; } .edition-line { padding-top:20px; font-size:8px; margin-top:0; } .daily-desk { grid-template-columns:1fr; margin-top:32px; gap:30px; } .daily-paper .section-line > span { display:flex; } .daily-paper .section-line h2 { font-size:26px; } .daily-arabic { font-size:25px; margin-top:24px; } .daily-translation { font-size:18px; line-height:1.7; } .reading-margin { border:0; padding:0; display:flex; flex-direction:column; gap:27px; } .return-reading { background:var(--surface-soft); border-radius:8px; padding:24px; } .return-reading h2 { font-size:24px; } .return-reading p { font-size:11px; } .daily-ayah { margin:0; padding:25px 0 0; } .daily-ayah .section-line h2 { font-size:24px; } .daily-ayah .daily-arabic { font-size:24px; } .daily-ayah .daily-translation { font-size:17px; } .paths-section { margin-top:32px; padding-top:28px; } .paths-section .section-line { align-items:flex-start; gap:7px; } .paths-section .text-action { font-size:9px; white-space:nowrap; } .reading-paths { grid-template-columns:1fr; margin-top:15px; } .reading-path { min-height:80px; } .reading-path strong { font-size:12px; } .reading-path small { font-size:10px; } .home-colophon { flex-wrap:wrap; font-size:15px; padding:30px 0; } .home-colophon a { flex-basis:100%; margin:5px 0 0 27px; } .catalogue-arabic { font-size:30px; white-space:nowrap; } .collection-context { flex-wrap:wrap; padding:22px; gap:12px; } .collection-context > div { width:calc(100% - 38px); gap:9px; } .collection-context strong { font-size:25px; } .collection-context > div > span { font-size:9px; line-height:1.8; } .collection-context > a { margin:0 0 0 34px; } .catalogue-tools { margin-top:23px; gap:9px; } .chapter-search { padding-inline:12px; gap:8px; } .chapter-search input { font-size:16px; min-height:47px; } .chapter-search input::placeholder { font-size:10px; } .view-switch button { width:34px; } .catalogue-filterbar > span { font-size:8px; gap:5px; } .catalogue-filterbar > span > svg { display:none; } .filter-tabs { gap:18px; } .filter-tabs button { font-size:10px; } .chapter-catalogue { grid-template-columns:1fr; } .chapter-row { min-height:98px; padding:22px 0; gap:17px; } .chapter-row strong { font-size:21px; } .chapter-row-copy { gap:7px; } .chapter-arabic { font-size:17px; } .chapter-index { min-width:34px; line-height:36px; font-size:20px; } .chapter-row small { font-size:10px; } .chapter-row > svg { margin-top:10px; } .is-list .chapter-row-copy { display:flex; } .catalogue-source { font-size:9px; } .reading-room { padding:15px 18px 25px; } .room-navigation { gap:8px; } .room-navigation > span { font-size:7px; gap:5px; } .room-navigation .back-link { font-size:9px; } .room-navigation > .icon-button { width:35px; } .room-heading { padding:22px 0 25px; gap:15px; align-items:flex-start; } .room-heading h1 { font-size:29px; } .chapter-seal { min-width:43px; height:55px; font-size:23px; } .room-heading > div > p { font-size:21px; margin-top:12px; line-height:1.7; } .reader-chapter-count { font-size:8px; line-height:1.8; } .room-toolbar { gap:8px; padding:9px 0; flex-wrap:wrap; } .chapter-toggle { font-size:9px; gap:6px; padding:0; } .reading-layout { gap:0; } .reading-layout button { font-size:8px; padding:0 9px; min-height:33px; } .reading-layout button svg { display:none; } .reader-display { padding:0 2px; } .reader-display span { display:none; } .chapter-progress { margin-top:17px; } .passage-stage { margin-top:20px; border-radius:8px; } .hadith-card { padding:20px 20px 16px; } .hadith-meta { padding-bottom:17px; margin-bottom:23px; } .hadith-quick-actions { gap:3px; } .hadith-quick-actions button { width:34px; min-height:44px; } .hadith-quick-actions svg { width:18px; } .arabic-text { line-height:2.2; } .translation-block > p { line-height:1.8; } .translation-label { margin-bottom:15px; } .translation-about { font-size:10px; margin-top:18px; } .hadith-footer { font-size:7px; line-height:1.9; } .trust-summary { gap:5px; } .grade { font-size:7px; } .passage-source { flex-basis:100%; } .passage-navigation { gap:6px; margin-top:12px; } .passage-navigation > button { font-size:8px; padding:0 2px; gap:3px; } .passage-navigation select { font-size:9px; max-width:116px; min-height:42px; padding-inline:8px; } .chapter-navigation { gap:10px; padding-top:23px; margin-top:26px; } .chapter-navigation a { gap:7px; } .chapter-navigation strong { font-size:14px; } .chapter-navigation a svg { width:14px; } .chapter-navigation small { font-size:7px; line-height:1.8; } .chapter-position { display:none; } .chapter-navigation { grid-template-columns:1fr 1fr; } .chapter-drawer { padding:12px; } .chapter-drawer nav { grid-template-columns:1fr; } .page-heading { margin-bottom:27px; } .page-heading > p:not(.eyebrow) { font-size:11px; } .content-page { padding-bottom:30px; } .search-box { padding:6px 14px; gap:9px; } .search-box input { font-size:16px; } .search-box input::placeholder { font-size:12px; } .result-count { font-size:10px; } .search-result { padding:23px 0; } .search-result > p { font-size:25px; } .search-result .result-translation { font-size:18px; } .search-result > small { font-size:9px; } .setting-row { padding-block:20px; gap:12px; } .setting-icon { width:36px; height:40px; } .setting-copy small { font-size:9px; } .setting-copy strong { font-size:11px; } .setting-language-row { flex-wrap:wrap; } .setting-language-row .settings-language-control { margin-inline-start:48px; } .settings-group-label { font-size:24px; } .folder-form input { font-size:16px; padding-inline:11px; } .folder-form > button { font-size:9px; padding-inline:11px; gap:6px; } .empty-state { padding:45px 20px; font-size:11px; } .site-footer { padding:24px 22px 28px; margin-top:0; } .footer-topline { flex-direction:column; align-items:flex-start; gap:16px; } .footer-links { gap:16px; font-size:9px; } .footer-source { font-size:8px; } .footer-meta { line-height:1.8; } .reading-sheet { padding:25px 23px; } .reading-sheet h2 { font-size:28px; } .skip-link { left:15px; } html[lang='ur'] .today-heading p,html[lang='ur'] .invitation-copy > p { line-height:2.6; } html[lang='ur'] .invitation-copy h2 { line-height:1.85; font-size:31px; } html[lang='ur'] .room-heading h1,html[lang='ur'] .catalogue-heading h1,html[lang='ur'] .today-heading h1 { font-size:28px; line-height:1.9; } html[lang='ur'] .chapter-row strong { font-family:'Noto Nastaliq Urdu',serif; font-size:17px; line-height:2.5; } html[lang='ur'] .filter-tabs { gap:12px; } html[lang='ur'] .catalogue-filterbar { align-items:flex-end; } html[lang='ur'] .catalogue-filterbar > span { line-height:2.3; text-align:end; } }
-@media (max-width:370px) { .today-page,.catalogue-page,.content-page { padding-inline:17px; } .workspace-topbar { padding-inline:12px; } .invitation-copy { padding:24px 23px; } .invitation-copy h2 { font-size:36px; } .invitation-art { height:180px; } .catalogue-heading .catalogue-arabic { display:none; } .catalogue-filterbar > span { font-size:7px; } .room-toolbar { gap:5px; } .reading-layout button { padding-inline:7px; } .room-heading h1 { font-size:26px; } .hadith-card { padding:18px 15px 15px; } .hadith-quick-actions { gap:0; } .hadith-quick-actions button { width:31px; } .hadith-meta { gap:4px; } .passage-navigation > button span { max-width:45px; line-height:1.5; } .chapter-search input::placeholder { font-size:9px; } }
+@media (max-width:900px) { .workspace-topbar { gap:12px; padding-inline:28px; } .global-search { max-width:240px; } .workspace-topbar-actions { gap:8px; } .catalogue-page,.content-page { padding:30px 28px 0; } .catalogue-heading h1 { font-size:35px; } .room-heading h1 { font-size:30px; } .room-heading > div > p { font-size:21px; } .room-heading { gap:18px; } .hadith-card { display:block; } .hadith-card .arabic-text { margin-bottom:30px; } .hadith-card .translation-block { border-top:1px solid var(--border); padding-top:25px; } .layout-translation .hadith-card .translation-block { border-top:0; padding-top:0; } .site-footer { margin-top:25px; } .is-list .chapter-row-copy { grid-template-columns:1fr 1fr; gap:10px; } .is-list .chapter-row-copy small { grid-column:1 / -1; } }
+@media (max-width:700px) { :root { --rail:0px; } .workspace-sidebar { width:244px; transform:translateX(-100%); transition:transform .25s cubic-bezier(.16,1,.3,1); padding:30px 23px; } html[dir='rtl'] .workspace-sidebar { transform:translateX(100%); } .workspace-sidebar.is-open { transform:translateX(0); } .workspace-body { margin-inline-start:0; } .menu-toggle,.menu-close { display:inline-flex; } .menu-close { position:absolute; top:27px; inset-inline-end:12px; width:30px; color:#d2dbc4; } .menu-close:hover { background:#44513c; } .nav-scrim { display:block; position:fixed; inset:0; width:100%; height:100%; background:#202b2480; z-index:45; } .workspace-topbar { height:70px; padding:0 18px; gap:8px; } .workspace-breadcrumb { gap:8px; font-size:11px; } .workspace-topbar-actions { margin-inline-start:auto; gap:4px; } .display-button { width:34px; padding-inline-start:8px; } .global-search { display:none; } .catalogue-page,.content-page { padding:29px 22px 0; } .catalogue-heading { margin-bottom:24px; gap:14px; } .catalogue-heading h1,.page-heading h1 { font-size:34px; line-height:1.13; } .catalogue-heading p { font-size:10px; line-height:1.8; max-width:260px; } .catalogue-arabic { font-size:30px; white-space:nowrap; } .collection-context { flex-wrap:wrap; padding:22px; gap:12px; } .collection-context > div { width:calc(100% - 38px); gap:9px; } .collection-context strong { font-size:25px; } .collection-context > div > span { font-size:9px; line-height:1.8; } .collection-context > a { margin:0 0 0 34px; } .catalogue-tools { margin-top:23px; gap:9px; } .chapter-search { padding-inline:12px; gap:8px; } .chapter-search input { font-size:16px; min-height:47px; } .chapter-search input::placeholder { font-size:10px; } .view-switch button { width:34px; } .catalogue-filterbar > span { font-size:8px; gap:5px; } .catalogue-filterbar > span > svg { display:none; } .filter-tabs { gap:18px; } .filter-tabs button { font-size:10px; } .chapter-catalogue { grid-template-columns:1fr; } .chapter-row { min-height:98px; padding:22px 0; gap:17px; } .chapter-row strong { font-size:21px; } .chapter-row-copy { gap:7px; } .chapter-arabic { font-size:17px; } .chapter-index { min-width:34px; line-height:36px; font-size:20px; } .chapter-row small { font-size:10px; } .chapter-row > svg { margin-top:10px; } .is-list .chapter-row-copy { display:flex; } .catalogue-source { font-size:9px; } .reading-room { padding:15px 18px 25px; } .room-navigation { gap:8px; } .room-navigation > span { font-size:7px; gap:5px; } .room-navigation .back-link { font-size:9px; } .room-navigation > .icon-button { width:35px; } .room-heading { padding:22px 0 25px; gap:15px; align-items:flex-start; } .room-heading h1 { font-size:29px; } .chapter-seal { min-width:43px; height:55px; font-size:23px; } .room-heading > div > p { font-size:21px; margin-top:12px; line-height:1.7; } .reader-chapter-count { font-size:8px; line-height:1.8; } .room-toolbar { gap:8px; padding:9px 0; flex-wrap:wrap; } .chapter-toggle { font-size:9px; gap:6px; padding:0; } .reading-layout { gap:0; } .reading-layout button { font-size:8px; padding:0 9px; min-height:33px; } .reading-layout button svg { display:none; } .reader-display { padding:0 2px; } .reader-display span { display:none; } .chapter-progress { margin-top:17px; } .passage-stage { margin-top:20px; border-radius:8px; } .hadith-card { padding:20px 20px 16px; } .hadith-meta { padding-bottom:17px; margin-bottom:23px; } .hadith-quick-actions { gap:3px; } .hadith-quick-actions button { width:34px; min-height:44px; } .hadith-quick-actions svg { width:18px; } .arabic-text { line-height:2.2; } .translation-block > p { line-height:1.8; } .translation-label { margin-bottom:15px; } .translation-about { font-size:10px; margin-top:18px; } .hadith-footer { font-size:7px; line-height:1.9; } .trust-summary { gap:5px; } .grade { font-size:7px; } .passage-source { flex-basis:100%; } .passage-navigation { gap:6px; margin-top:12px; } .passage-navigation > button { font-size:8px; padding:0 2px; gap:3px; } .passage-navigation select { font-size:9px; max-width:116px; min-height:42px; padding-inline:8px; } .chapter-navigation { gap:10px; padding-top:23px; margin-top:26px; } .chapter-navigation a { gap:7px; } .chapter-navigation strong { font-size:14px; } .chapter-navigation a svg { width:14px; } .chapter-navigation small { font-size:7px; line-height:1.8; } .chapter-position { display:none; } .chapter-navigation { grid-template-columns:1fr 1fr; } .chapter-drawer { padding:12px; } .chapter-drawer nav { grid-template-columns:1fr; } .page-heading { margin-bottom:27px; } .page-heading > p { font-size:11px; } .content-page { padding-bottom:30px; } .search-box { padding:6px 14px; gap:9px; } .search-box input { font-size:16px; } .search-box input::placeholder { font-size:12px; } .result-count { font-size:10px; } .search-result { padding:23px 0; } .search-result > p { font-size:25px; } .search-result .result-translation { font-size:18px; } .search-result > small { font-size:9px; } .setting-row { padding-block:20px; gap:12px; } .setting-icon { width:36px; height:40px; } .setting-copy small { font-size:9px; } .setting-copy strong { font-size:11px; } .setting-language-row { flex-wrap:wrap; } .settings-group-label { font-size:24px; } .folder-form input { font-size:16px; padding-inline:11px; } .folder-form > button { font-size:9px; padding-inline:11px; gap:6px; } .empty-state { padding:45px 20px; font-size:11px; } .site-footer { padding:24px 22px 28px; margin-top:0; } .footer-topline { flex-direction:column; align-items:flex-start; gap:16px; } .footer-links { gap:16px; font-size:9px; } .footer-source { font-size:8px; } .footer-meta { line-height:1.8; } .reading-sheet { padding:25px 23px; } .reading-sheet h2 { font-size:28px; } .skip-link { left:15px; } html[lang='ur'] .room-heading h1,html[lang='ur'] .catalogue-heading h1{ font-size:28px; line-height:1.9; } html[lang='ur'] .chapter-row strong { font-family:'Noto Nastaliq Urdu',serif; font-size:17px; line-height:2.5; } html[lang='ur'] .filter-tabs { gap:12px; } html[lang='ur'] .catalogue-filterbar { align-items:flex-end; } html[lang='ur'] .catalogue-filterbar > span { line-height:2.3; text-align:end; } }
+@media (max-width:370px) { .catalogue-page,.content-page { padding-inline:17px; } .workspace-topbar { padding-inline:12px; } .catalogue-heading .catalogue-arabic { display:none; } .catalogue-filterbar > span { font-size:7px; } .room-toolbar { gap:5px; } .reading-layout button { padding-inline:7px; } .room-heading h1 { font-size:26px; } .hadith-card { padding:18px 15px 15px; } .hadith-quick-actions { gap:0; } .hadith-quick-actions button { width:31px; } .hadith-meta { gap:4px; } .passage-navigation > button span { max-width:45px; line-height:1.5; } .chapter-search input::placeholder { font-size:9px; } }
 @media (prefers-reduced-motion:reduce) { *,*:before,*:after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
 .legal-page section,.source-status,.source-caution { padding:25px 0; border-bottom:1px solid var(--border); }
 .legal-page section h2,.source-status h2,.source-caution h2 { font-family:var(--serif); font-size:27px; font-weight:450; margin-bottom:13px; }
 .legal-page section p,.source-status p,.source-caution p { font-size:12px; line-height:1.95; max-width:72ch; margin:12px 0; }
 .source-status a { text-decoration:underline; }
-html[lang='ur'] .reading-invitation h2,html[lang='ur'] .today-heading h1,html[lang='ur'] .catalogue-heading h1,html[lang='ur'] .room-heading h1,html[lang='ur'] .section-line h2,html[lang='ur'] .return-reading h2,html[lang='ur'] .chapter-row strong,html[lang='ur'] .settings-group-label,html[lang='ur'] .page-heading h1 { font-family:'Noto Nastaliq Urdu',serif; line-height:2; }
-html[lang='ur'] .return-reading h2 { font-size:20px; }
-html[lang='ur'] .section-line h2 { font-size:21px; }
-html[lang='ur'] .reading-path { min-height:105px; }
+html[lang='ur'] .catalogue-heading h1,html[lang='ur'] .room-heading h1,html[lang='ur'] .chapter-row strong,html[lang='ur'] .settings-group-label,html[lang='ur'] .page-heading h1 { font-family:'Noto Nastaliq Urdu',serif; line-height:2; }
 html[lang='ur'] .global-search { direction:rtl; }
 html[lang='ur'] .hadith-meta,html[lang='ur'] .hadith-footer { direction:rtl; }
-html[lang='ur'] .invitation-author { line-height:2.5; }
-html[lang='ur'] .wordmark,html[lang='ur'] .wordmark small,html[lang='ur'] .edition-line,html[lang='ur'] .chapter-position { font-family:'Manrope Variable',sans-serif; }
-@media (max-width:700px) { html[lang='ur'] .room-toolbar { gap:7px; } html[lang='ur'] .reading-layout button { padding-inline:7px; font-size:8px; } html[lang='ur'] .section-line h2 { font-size:20px; } html[lang='ur'] .today-heading h1 { font-size:27px; } html[lang='ur'] .catalogue-heading h1 { font-size:26px; } html[lang='ur'] .edition-line { line-height:2.3; } }
+html[lang='ur'] .wordmark,html[lang='ur'] .wordmark small,html[lang='ur'] .chapter-position { font-family:'Manrope Variable',sans-serif; }
+@media (max-width:700px) { html[lang='ur'] .room-toolbar { gap:7px; } html[lang='ur'] .reading-layout button { padding-inline:7px; font-size:8px; } html[lang='ur'] .catalogue-heading h1 { font-size:26px; } }
 /* A legible interface scale, with smaller type reserved for source metadata. */
 .workspace-navigation a { font-size:13px; }
 .sidebar-utility { font-size:12px; }
@@ -385,19 +313,9 @@ html[lang='ur'] .wordmark,html[lang='ur'] .wordmark small,html[lang='ur'] .editi
 .sidebar-privacy { font-size:10px; }
 .workspace-breadcrumb { font-size:12px; }
 .global-search input { font-size:12px; }
-.today-heading p,.catalogue-heading p { font-size:13px; }
-.today-heading time { font-size:11px; }
-.invitation-author { font-size:11px; }
-.invitation-copy > p { font-size:13px; line-height:1.85; }
-.primary-action,.invitation-copy .primary-action { font-size:12px; min-height:46px; }
-.edition-line { font-size:9px; }
-.section-line > span { font-size:10px; }
-.return-reading p { font-size:12px; }
+.catalogue-heading p { font-size:13px; }
+.primary-action { font-size:12px; min-height:46px; }
 .text-action { font-size:12px; min-height:44px; }
-.daily-paper-foot > div { font-size:11px; }
-.daily-source-line { font-size:9px; }
-.reading-path strong { font-size:12px; }
-.reading-path small { font-size:10px; }
 .catalogue-filterbar > span { font-size:10px; }
 .filter-tabs button { font-size:12px; }
 .collection-context > div > span { font-size:11px; }
@@ -421,11 +339,10 @@ html[lang='ur'] .wordmark,html[lang='ur'] .wordmark small,html[lang='ur'] .editi
 .footer-links { font-size:10px; }
 .footer-source,.footer-meta { font-size:9px; }
 .footer-caution { font-size:10px; }
-@media (max-width:1200px) { .invitation-copy h2 { font-size:43px; } .invitation-copy > p { font-size:12px; } .invitation-author { font-size:10px; } .invitation-copy { padding-bottom:24px; } .reading-invitation,.invitation-art { min-height:370px; } }
 @media (min-width:701px) and (max-width:1000px) { .sidebar-utility { font-size:0; } }
-@media (max-width:900px) { .invitation-copy h2 { font-size:39px; } .invitation-copy > p { font-size:12px; } .return-reading p { font-size:11px; } .reading-invitation,.invitation-art { min-height:370px; } .text-action { font-size:11px; } }
-@media (max-width:700px) { .today-heading p,.catalogue-heading p { font-size:12px; } .reading-invitation { min-height:0; } .invitation-art { min-height:0; } .invitation-copy > p { font-size:12px; } .invitation-copy .primary-action { font-size:12px; } .edition-line { font-size:9px; } .invitation-author { font-size:10px; } .workspace-breadcrumb { font-size:12px; } .room-navigation > span { font-size:8px; } .reader-chapter-count { font-size:10px; } .chapter-toggle { font-size:10px; } .reading-layout button { font-size:10px; } .passage-navigation > button,.passage-navigation select { font-size:10px; } .hadith-footer,.grade,.grade small { font-size:9px; } .chapter-navigation small { font-size:9px; } .setting-copy strong { font-size:13px; } .setting-copy small { font-size:11px; } .collection-context > div > span { font-size:10px; } .catalogue-filterbar > span { font-size:9px; } .filter-tabs button { font-size:11px; } .paths-section .text-action { font-size:10px; } .footer-links { font-size:10px; } .return-reading p { font-size:12px; } .section-line > span { font-size:9px; } }
-@media (max-width:370px) { .reading-layout button { padding-inline:7px; font-size:9px; } .catalogue-filterbar > span { font-size:8px; } .filter-tabs { gap:14px; } .filter-tabs button { font-size:10px; } .edition-line { font-size:8px; } }
+@media (max-width:900px) { .text-action { font-size:11px; } }
+@media (max-width:700px) { .catalogue-heading p { font-size:12px; } .workspace-breadcrumb { font-size:12px; } .room-navigation > span { font-size:8px; } .reader-chapter-count { font-size:10px; } .chapter-toggle { font-size:10px; } .reading-layout button { font-size:10px; } .passage-navigation > button,.passage-navigation select { font-size:10px; } .hadith-footer,.grade,.grade small { font-size:9px; } .chapter-navigation small { font-size:9px; } .setting-copy strong { font-size:13px; } .setting-copy small { font-size:11px; } .collection-context > div > span { font-size:10px; } .catalogue-filterbar > span { font-size:9px; } .filter-tabs button { font-size:11px; } .footer-links { font-size:10px; } }
+@media (max-width:370px) { .reading-layout button { padding-inline:7px; font-size:9px; } .catalogue-filterbar > span { font-size:8px; } .filter-tabs { gap:14px; } .filter-tabs button { font-size:10px; } }
 .saved-excerpt { font-family:'Amiri',serif; font-size:23px; font-weight:400; line-height:2; white-space:pre-line; overflow-wrap:anywhere; max-width:100%; }
 .saved-reference { padding-inline-end:15px; }
 .saved-empty .text-action { margin-top:18px; }
@@ -433,7 +350,6 @@ html[lang='ur'] .wordmark,html[lang='ur'] .wordmark small,html[lang='ur'] .editi
 .workspace-navigation a[aria-label] { min-height:48px; }
 .hadith-quick-actions button { width:44px; min-height:44px; }
 .reading-layout button { min-height:44px; }
-.settings-language-control button { min-width:39px; min-height:44px; }
 .theme-choice,.view-switch button { min-height:44px; }
 .footer-links a { display:inline-flex; align-items:center; min-height:32px; }
 .layout-translation .hadith-card:has(> .notice) > .arabic-text { display:block; }
@@ -480,8 +396,6 @@ html[lang='ur'] .wordmark,html[lang='ur'] .wordmark small,html[lang='ur'] .editi
   .workspace-sidebar { padding-block:25px max(25px,env(safe-area-inset-bottom)); }
   .sidebar-note { margin-block:22px; padding-bottom:18px; }
   .sidebar-note p { font-size:26px; }
-  .workspace-topbar-actions .settings-language-control { gap:4px; }
-  .workspace-topbar-actions .settings-language-control button { min-width:44px; }
   .footer-topline { gap:8px; }
   .footer-links { gap:4px 16px; }
   .site-footer { padding-block:16px; }
