@@ -4,7 +4,7 @@ import {readFileSync,readdirSync,statSync} from 'node:fs'
 import {resolve} from 'node:path'
 const read=file=>readFileSync(resolve('dist',file),'utf8')
 test('Pages artifact contains readable routes, repository-scoped links and honest account availability',()=>{
- for(const [route,marker] of [['index.html','daily-hadith'],['library/index.html','chapter-row'],['quran/1/index.html','quran-translation'],['quran/114/index.html','quran-arabic'],['collection/riyad-as-salihin/chapter/364/index.html','arabic-text'],['prayers/index.html','prayer-timetable'],['privacy/index.html','GitHub Pages'],['account/index.html','account-service-notice']]){
+ for(const [route,marker] of [['index.html','overview-hadith'],['library/index.html','chapter-row'],['quran/1/index.html','quran-translation'],['quran/114/index.html','quran-arabic'],['collection/riyad-as-salihin/chapter/364/index.html','arabic-text'],['prayers/index.html','prayer-timetable'],['privacy/index.html','privacy-page'],['account/index.html','account-service-notice']]){
   const html=read(route);assert.ok(html.includes(marker),route);assert.ok(!html.includes('<!--ssr-outlet-->'),route);assert.ok(html.includes('/Riyadh-as-Saliheen/assets/'),route);assert.ok(html.includes('href="/Riyadh-as-Saliheen/quran"'),route);assert.ok(html.includes('https://haiderimran019.github.io/Riyadh-as-Saliheen/'),route)
   const boot=JSON.parse(html.match(/<script id="riyad-bootstrap"[^>]*>([\s\S]*?)<\/script>/)[1]);assert.equal(boot.basePath,'/Riyadh-as-Saliheen');assert.equal(boot.status,200);assert.equal(boot.account,undefined);assert.equal(boot.user,undefined)
  }

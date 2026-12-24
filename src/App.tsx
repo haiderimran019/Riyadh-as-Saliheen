@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Bell, BookMarked, BookOpen, Bookmark, ChevronRight, Flower2, House, Menu, Moon, MoreHorizontal, Search, Settings2, ShieldCheck, UserRound, X } from 'lucide-react'
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { DATA_MODE } from './config'
+import { DATA_MODE, STATIC_READING } from './config'
 import { QuranSettingsProvider } from './services/QuranSettings'
 import { LocationProvider } from './services/LocationContext'
 import { AnalyticsProvider } from './services/AnalyticsContext'
@@ -99,11 +99,12 @@ function AppShell() {
     return () => { active = false }
   }, [])
   const openPage=['/account','/privacy','/terms','/about','/sources'].includes(location.pathname)
-  if(!openPage&&capabilities?.requireGoogleSignIn!==false){
+  // The static edition has no server to sign in to, so its reading pages stay open.
+  if(!STATIC_READING&&!openPage&&capabilities?.requireGoogleSignIn!==false){
     if(loading&&!boot.authenticated)return <main className="access-loading" role="status">{t('Opening your reading space…')}</main>
     if(!loading&&(!account||!account.googleConnected))return <Navigate to={`/account?returnTo=${encodeURIComponent(location.pathname+location.search+location.hash)}`} replace/>
   }
-  if(location.pathname==='/account'&&!account&&capabilities?.requireGoogleSignIn!==false)return <><Seo/><Suspense fallback={<main className="access-loading">{t('Opening your account…')}</main>}><Routes>{routeFeatures.filter(x=>x.path==='/account').map(({path,page:Page})=><Route key={path} path={path} element={<Page/>}/>)}</Routes></Suspense></>
+  if(!STATIC_READING&&location.pathname==='/account'&&!account&&capabilities?.requireGoogleSignIn!==false)return <><Seo/><Suspense fallback={<main className="access-loading">{t('Opening your account…')}</main>}><Routes>{routeFeatures.filter(x=>x.path==='/account').map(({path,page:Page})=><Route key={path} path={path} element={<Page/>}/>)}</Routes></Suspense></>
   return <div className={`app-shell ${isReader ? 'reading-shell' : ''}`}>
     <Seo/><a className="skip-link" href="#main-content">{t('Skip to content')}</a>
     {menuOpen && <button className="nav-scrim" aria-label={t('Close menu')} onClick={() => { setMenuOpen(false); menuButtonRef.current?.focus() }} />}
