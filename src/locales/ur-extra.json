@@ -281,5 +281,12 @@
   "This chapter could not be loaded. Check your connection and try again.": "باب نہیں کھل سکا۔ رابطہ دیکھ کر دوبارہ کوشش کریں۔",
   "Turn off analytics and delete usage history": "تجزیہ بند کرکے استعمال کی تاریخ حذف کریں",
   "Saved passages": "محفوظ مطالعہ",
-  "Your saved passages": "آپ کا محفوظ مطالعہ"
+  "Your saved passages": "آپ کا محفوظ مطالعہ",
+  "No translation is available for this passage in this language.": "اس زبان میں اس عبارت کا ترجمہ دستیاب نہیں۔",
+  "The translation could not be loaded.": "ترجمہ لوڈ نہیں ہو سکا۔",
+  "This passage could not be loaded. Open the link to read it.": "یہ عبارت لوڈ نہیں ہو سکی۔ پڑھنے کے لیے لنک کھولیں۔",
+  "Saved passages downloaded with their sources.": "محفوظ مطالعہ حوالوں سمیت ڈاؤن لوڈ ہو گیا۔",
+  "Could not make the file. Please try again.": "فائل نہیں بن سکی۔ دوبارہ کوشش کریں۔",
+  "Preparing the file…": "فائل تیار ہو رہی ہے…",
+  "Download this list as text": "یہ فہرست متن کی صورت میں ڈاؤن لوڈ کریں"
 }

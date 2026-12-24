@@ -629,5 +629,12 @@
   "Observed duration": "المدة المرصودة",
   "This chapter could not be found. Choose another chapter from the collection.": "لم يُعثر على الباب. اختر بابًا آخر من المجموعة.",
   "This chapter could not be loaded. Check your connection and try again.": "تعذر تحميل الباب. افحص اتصالك وحاول مجددًا.",
-  "Turn off analytics and delete usage history": "إيقاف التحليلات وحذف سجل الاستخدام"
+  "Turn off analytics and delete usage history": "إيقاف التحليلات وحذف سجل الاستخدام",
+  "No translation is available for this passage in this language.": "لا تتوفر ترجمة لهذا النص بهذه اللغة.",
+  "The translation could not be loaded.": "تعذّر تحميل الترجمة.",
+  "This passage could not be loaded. Open the link to read it.": "تعذّر تحميل هذا النص. افتح الرابط لقراءته.",
+  "Saved passages downloaded with their sources.": "تم تنزيل المقاطع المحفوظة مع مصادرها.",
+  "Could not make the file. Please try again.": "تعذّر إنشاء الملف. حاول مرة أخرى.",
+  "Preparing the file…": "جارٍ إعداد الملف…",
+  "Download this list as text": "تنزيل هذه القائمة كنص"
 }
